@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMAGE GENERATOR APP</title>
+   
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="card">
+    <form action="/image_generator" method="post">
+
+    <textarea name="pmt" placeholder="Enter the prompt...."></textarea>
+    <br>
+
+    <select id="num_of_images" name="num_of_images">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+    </select>
+
+    <button type="submit">Generate</button>
+
+    </form>
+
+    {% for path in image_paths %}
+
+    <img src={{ path }} width="300" height="300" >
+
+    {% endfor %}
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
